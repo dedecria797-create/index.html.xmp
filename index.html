@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>CIDADE GRANDE - Total Black</title>
+<style>
+/* Reset e Fundo Total Black */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000000; 
+    color: #eeeeee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Caixa Principal */
+.box {
+    background: #000000;
+    padding: 30px;
+    border-radius: 8px;
+    width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 2px solid #00ff00; /* Borda Verde */
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.2); /* Brilho Verde */
+}
+
+/* Título em Verde */
+h1 {
+    text-align: center;
+    color: #00ff00; 
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    font-size: 2.5em;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+h2, h3 {
+    color: #00ff00;
+    border-left: 4px solid #00ff00;
+    padding-left: 10px;
+}
+
+/* Inputs e Selects */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 4px;
+    border: 1px solid #333;
+    background: #0a0a0a;
+    color: white;
+    box-sizing: border-box;
+}
+
+input:focus, select:focus {
+    border-color: #00ff00;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+}
+
+/* Botões */
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.blue { background: #00ff00; color: #000; } 
+.blue:hover { background: #00cc00; transform: scale(1.02); }
+
+.green { background: #1a1a1a; color: #00ff00; border: 1px solid #00ff00; }
+.green:hover { background: #00ff00; color: #000; }
+
+.gray { background: #262626; color: #ccc; }
+.gray:hover { background: #404040; }
+
+/* Botão de Reset (Amarelo) */
+.yellow { background: #ffcc00; color: #000; }
+.yellow:hover { background: #dbaf00; transform: scale(1.02); }
+
+/* Outputs de texto */
+.output {
+    background: #0a0a0a;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 10px;
+    border: 1px solid #00ff00;
+    white-space: pre-wrap;
+    font-family: 'Courier New', Courier, monospace;
+    color: #00ff00;
+}
+
+.hidden { display: none; }
+.section { margin-top: 20px; }
+
+/* Estilo do FAQ Inicial */
+.q-item { 
+    margin-bottom: 15px; 
+    border-bottom: 1px solid #1a1a1a; 
+    padding-bottom: 10px; 
+}
+.q-pergunta { color: #00ff00; font-weight: bold; display: block; }
+.q-resposta { color: #888; font-size: 0.9em; display: block; margin-top: 4px; }
+
+/* Scrollbar Customizada */
+.box::-webkit-scrollbar { width: 8px; }
+.box::-webkit-scrollbar-track { background: #000; }
+.box::-webkit-scrollbar-thumb { background: #00ff00; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>CIDADE GRANDE</h1>
+
+    <div id="faq" class="section">
+        <h2>Questionário de Regras (Estudo)</h2>
+        <div class="q-item">
+            <span class="q-pergunta">1 - O que é VDM? (Vehicle Deathmatch)</span>
+            <span class="q-resposta">→ Usar veículo como arma.</span>
+        </div>
+        <div class="q-item">
+            <span class="q-pergunta">2 - O que é RDM? (Random Deathmatch)</span>
+            <span class="q-resposta">→ Matar sem motivo.</span>
+        </div>
+        <div class="q-item">
+            <span class="q-pergunta">3 - O que é CL? (Combat Logging)</span>
+            <span class="q-resposta">→ Desconectar em ação.</span>
+        </div>
+        <div class="q-item">
+            <span class="q-pergunta">4 - O que é Dark RP? (Dark Roleplay)</span>
+            <span class="q-resposta">→ Ações sem sentido no RP.</span>
+        </div>
+        <div class="q-item">
+            <span class="q-pergunta">5 - O que é Power Gaming? (PG)</span>
+            <span class="q-resposta">→ Forçar ações irreais/impossíveis.</span>
+        </div>
+        <div class="q-item">
+            <span class="q-pergunta">6 - O que é Metagaming? (MG)</span>
+            <span class="q-resposta">→ Usar info externa no RP.</span>
+        </div>
+        <button class="blue" style="width: 100%;" onclick="irSistema()">Começar Recrutamento</button>
+    </div>
+
+    <div id="sistema" class="hidden">
+        <div id="etapa1">
+            <h3>Etapa 1: Cargos</h3>
+            <input id="passaporte" placeholder="Passaporte">
+            <input id="discord" placeholder="ID Avançado Discord">
+            <select id="equipe">
+                <option value="">Escolha a equipe</option>
+                <option value="1399496465369530379" data-nome="REC">Equipe Rec</option>
+                <option value="1411447108531392685" data-nome="AZA">Zaralho AZA</option>
+                <option value="1407160619534123049" data-nome="AZB">Zaralho AZB</option>
+                <option value="1399496016465498207" data-nome="AZO">Zaralho AZO</option>
+                <option value="1399496099420704800" data-nome="TKTs">Tickets</option>
+                <option value="1413295264713937071" data-nome="DC">Discord</option>
+                <option value="1399496172233560172" data-nome="𝑬𝒗𝑻">Evento</option>
+                <option value="1406866476841046119" data-nome="EnT">Entretenimento</option>
+                <option value="1399496385149010122" data-nome="Resenha">Resenha</option>
+                <option value="1409601176676339913" data-nome="FsT">Festival</option>
+                <option value="1410866980671717446" data-nome="CHA">Chamados Alpha</option>
+                <option value="1399496211798425694" data-nome="CHB">Chamados Beta</option>
+                <option value="1458102130488639611" data-nome="CHO">Chamados Omega</option>
+                <option value="1440007487284838501" data-nome="FxF">Fac x Fac</option>
+                <option value="1403111517888577536" data-nome="MT">Mentoria</option>
+            </select>
+            <div style="display:flex; gap:10px;">
+                <button class="blue" onclick="gerar()">Gerar Cargos</button>
+                <button class="gray" onclick="voltarParaFaq()">Voltar</button>
+            </div>
+            <div id="area1" class="hidden section">
+                <div class="output" id="cmd1"></div>
+                <button class="green" onclick="copiar('cmd1')">Copiar Junior</button>
+                <div class="output" id="cmd2"></div>
+                <button class="green" onclick="copiar('cmd2')">Copiar Equipe</button>
+                <button class="blue" style="width:100%" onclick="irEtapaRegras()">Próxima Etapa</button>
+            </div>
+        </div>
+
+        <div id="etapaRegras" class="hidden">
+            <h3>Etapa 2: Enviar Regras ao Recruta</h3>
+            <button class="blue" style="width: 100%;" onclick="gerarTextoRegras()">Gerar Regras para Cópia</button>
+            <div id="areaRegras" class="hidden section">
+                <div class="output" id="textoRegras"></div>
+                <button class="green" onclick="copiar('textoRegras')">Copiar Texto</button>
+                <div style="display:flex; gap:10px;">
+                    <button class="blue" style="flex:1" onclick="irEtapaNome()">Próxima Etapa</button>
+                    <button class="gray" onclick="voltarParaEtapa1()">Voltar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="etapaNome" class="hidden">
+            <h3>Etapa 3: Formatação de Nome</h3>
+            <input id="nome" placeholder="Nome da pessoa">
+            <div style="display:flex; gap:10px;">
+                <button class="blue" onclick="gerarNome()">Gerar Nome</button>
+                <button class="gray" onclick="voltarParaEtapaRegras()">Voltar</button>
+            </div>
+            <div id="areaNome" class="hidden section">
+                <div class="output" id="nomeGerado"></div>
+                <button class="green" onclick="copiar('nomeGerado')">Copiar Nome</button>
+                <button class="blue" style="width:100%" onclick="decidirCaminho()">Próxima Etapa</button>
+            </div>
+        </div>
+
+        <div id="etapaRecMsg" class="hidden">
+            <h3>Etapa 4: Mensagem de Recrutamento</h3>
+            <button class="blue" onclick="gerarRec()">Gerar Mensagem REC</button>
+            <div id="areaRecMsg" class="hidden section">
+                <div class="output" id="recMsg"></div>
+                <button class="green" onclick="copiar('recMsg')">Copiar Mensagem</button>
+                <div style="display:flex; gap:10px;">
+                    <button class="blue" style="flex:1" onclick="irEtapaFinal()">Próxima Etapa</button>
+                    <button class="gray" onclick="voltarParaEtapaNome()">Voltar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="etapaFinal" class="hidden">
+            <h3>Etapa Final: Relatório</h3>
+            <button class="blue" onclick="gerarRelatorioFinal()">Gerar Relatório Final</button>
+            <div id="areaFinal" class="hidden section">
+                <div class="output" id="relatorioFinal"></div>
+                <button class="green" onclick="copiar('relatorioFinal')">Copiar Relatório</button>
+                <div style="display:flex; gap:10px;">
+                    <button class="gray" style="flex:1" onclick="voltarBotaoFinal()">Voltar</button>
+                    <button class="yellow" style="flex:1" onclick="novoRecrutamento()">Novo Recrutamento</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Navegação
+function irSistema(){
+    document.getElementById('faq').classList.add('hidden');
+    document.getElementById('sistema').classList.remove('hidden');
+    document.getElementById('etapa1').classList.remove('hidden');
+}
+
+function voltarParaFaq(){
+    document.getElementById('sistema').classList.add('hidden');
+    document.getElementById('faq').classList.remove('hidden');
+}
+
+function irEtapaRegras(){
+    document.getElementById('etapa1').classList.add('hidden');
+    document.getElementById('etapaRegras').classList.remove('hidden');
+}
+
+function voltarParaEtapa1(){
+    document.getElementById('etapaRegras').classList.add('hidden');
+    document.getElementById('etapa1').classList.remove('hidden');
+}
+
+function irEtapaNome(){
+    document.getElementById('etapaRegras').classList.add('hidden');
+    document.getElementById('etapaNome').classList.remove('hidden');
+}
+
+function voltarParaEtapaRegras(){
+    document.getElementById('etapaNome').classList.add('hidden');
+    document.getElementById('etapaRegras').classList.remove('hidden');
+}
+
+function decidirCaminho(){
+    let equipe = document.getElementById('equipe').value;
+    document.getElementById('etapaNome').classList.add('hidden');
+    if(equipe === "1399496465369530379"){
+        document.getElementById('etapaRecMsg').classList.remove('hidden');
+    } else {
+        irEtapaFinal();
+    }
+}
+
+function voltarParaEtapaNome(){
+    document.getElementById('etapaRecMsg').classList.add('hidden');
+    document.getElementById('etapaNome').classList.remove('hidden');
+}
+
+function irEtapaFinal(){
+    document.getElementById('etapaRecMsg').classList.add('hidden');
+    document.getElementById('etapaNome').classList.add('hidden');
+    document.getElementById('etapaFinal').classList.remove('hidden');
+}
+
+function voltarBotaoFinal(){
+    let equipe = document.getElementById('equipe').value;
+    document.getElementById('etapaFinal').classList.add('hidden');
+    if(equipe === "1399496465369530379"){
+        document.getElementById('etapaRecMsg').classList.remove('hidden');
+    } else {
+        document.getElementById('etapaNome').classList.remove('hidden');
+    }
+}
+
+// FUNÇÃO NOVO RECRUTAMENTO (RESET TOTAL)
+function novoRecrutamento() {
+    // Limpa campos de texto
+    document.getElementById('passaporte').value = "";
+    document.getElementById('discord').value = "";
+    document.getElementById('nome').value = "";
+    document.getElementById('equipe').selectedIndex = 0;
+
+    // Limpa os textos gerados
+    document.getElementById('cmd1').innerText = "";
+    document.getElementById('cmd2').innerText = "";
+    document.getElementById('textoRegras').innerText = "";
+    document.getElementById('nomeGerado').innerText = "";
+    document.getElementById('recMsg').innerText = "";
+    document.getElementById('relatorioFinal').innerText = "";
+
+    // Esconde todas as áreas de resultado
+    document.getElementById('area1').classList.add('hidden');
+    document.getElementById('areaRegras').classList.add('hidden');
+    document.getElementById('areaNome').classList.add('hidden');
+    document.getElementById('areaRecMsg').classList.add('hidden');
+    document.getElementById('areaFinal').classList.add('hidden');
+
+    // Esconde as etapas do sistema e volta pro FAQ inicial
+    document.getElementById('etapaFinal').classList.add('hidden');
+    document.getElementById('sistema').classList.add('hidden');
+    document.getElementById('faq').classList.remove('hidden');
+}
+
+// Funções de Geração
+function gerar(){
+    let discord = document.getElementById('discord').value;
+    let equipe = document.getElementById('equipe').value;
+    if(!discord || !equipe){alert('Preencha os campos!');return}
+    document.getElementById('cmd1').innerText = `!addcargo 1399496590258995383 ${discord}`;
+    document.getElementById('cmd2').innerText = `!addcargo ${equipe} ${discord}`;
+    document.getElementById('area1').classList.remove('hidden');
+}
+
+function gerarTextoRegras() {
+    let equipe = document.getElementById('equipe').value;
+    let regras = `O que é VDM? (Vehicle Deathmatch)           → Usar veículo como arma.
+O que é RDM? (Random Deathmatch)            → Matar sem motivo.
+O que é CL? (Combat Logging)                → Desconectar em ação.
+O que é Dark RP? (Dark Roleplay)            → Ações sem sentido no RP.
+O que é Power Gaming? (PG – Power Gaming)   → Forçar ações irreais/impossíveis.
+O que é Metagaming? (MG – Metagaming)       → Usar info externa no RP.`;
+
+    if(equipe === "1399496465369530379") {
+        regras += `\n\nhttps://discord.gg/SzDEB8D4YR`;
+    }
+
+    document.getElementById('textoRegras').innerText = regras;
+    document.getElementById('areaRegras').classList.remove('hidden');
+}
+
+function gerarNome(){
+    let nome = document.getElementById('nome').value;
+    let pass = document.getElementById('passaporte').value;
+    let equipe = document.getElementById('equipe').value;
+    if(!nome || !pass || !equipe){alert('Preencha os campos!');return}
+    
+    let prefixos = {
+        "1399496465369530379": "Rec-T | 🦊", "1411447108531392685": "AZA-T |", "1407160619534123049": "AZB-T |",
+        "1399496016465498207": "AZO-T |", "1399496099420704800": "TKTs-T |", "1413295264713937071": "DC-T |",
+        "1399496172233560172": "𝑬𝒗𝑻-𝑻 |", "1406866476841046119": "EnT-T |", "1399496385149010122": "Res-T |",
+        "1409601176676339913": "FsT-T |", "1410866980671717446": "CHA-T |", "1399496211798425694": "CHB-T |",
+        "1458102130488639611": "CHO-T |", "1440007487284838501": "FxF-T |", "1403111517888577536": "MT-T |"
+    };
+    
+    document.getElementById('nomeGerado').innerText = `${prefixos[equipe]} ${nome.toUpperCase()} | ${pass}`;
+    document.getElementById('areaNome').classList.remove('hidden');
+}
+
+function gerarRec(){
+    let id = document.getElementById('discord').value;
+    let texto = `Nome: <@${id}>\nPasta: <@&1399496465369530379>\nCargo: <@&1399496590258995383>\n<@&1399495564286234624> <@&1399495585152634884> <@&1399495622494650460> <@&1413295014108205087>`;
+    document.getElementById('recMsg').innerText = texto;
+    document.getElementById('areaRecMsg').classList.remove('hidden');
+}
+
+function gerarRelatorioFinal() {
+    let idAvancado = document.getElementById('discord').value;
+    let passaporte = document.getElementById('passaporte').value;
+    let select = document.getElementById('equipe');
+    let pastaNome = select.options[select.selectedIndex].getAttribute('data-nome');
+    let texto = `Nome: <@${idAvancado}>\nID: ${passaporte}\nID avançado: ${idAvancado}\nPasta: ${pastaNome}\nRec:`;
+    document.getElementById('relatorioFinal').innerText = texto;
+    document.getElementById('areaFinal').classList.remove('hidden');
+}
+
+function copiar(id){
+    let texto = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(texto);
+    alert('Copiado!');
+}
+</script>
+
+</body>
+</html>
